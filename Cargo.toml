@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/companion-ai",
+    "crates/companion-capture",
+    "crates/companion-core",
+    "crates/companion-platform",
+    "crates/companion-wiki",
+    "apps/overlay",
+]
+
+[workspace.package]
+version = "0.1.0-beta"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/iammohdzaki/SideQuest-AI"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

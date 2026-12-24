@@ -1,0 +1,38 @@
+[package]
+name = "sidequest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+companion-ai = { path = "../../crates/companion-ai" }
+companion-capture = { path = "../../crates/companion-capture" }
+companion-core = { path = "../../crates/companion-core" }
+companion-platform = { path = "../../crates/companion-platform" }
+companion-wiki = { path = "../../crates/companion-wiki" }
+eframe = "0.38"
+egui_commonmark = "0.27"
+egui-phosphor = "0.15"
+futures-util = "0.3"
+global-hotkey = "0.11"
+raw-window-handle = "0.6"
+tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
+tokio-util = "0.7"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tray-icon = "0.29"
+zeroize = "1.8"
+
+[target.'cfg(windows)'.build-dependencies]
+ico = "0.6"
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
