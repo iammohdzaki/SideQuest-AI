@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. v0.1-beta)"
+        required: true
+        default: "v0.1-beta"
+        type: string
 
 permissions:
   contents: write
@@ -49,8 +56,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag = "${{ github.ref_name }}"
-          if ($tag -match "-(alpha|beta|rc)") {
+          $tag = "${{ inputs.tag }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            $tag = "${{ github.ref_name }}"
+          }
+          $exists = $false
+          gh release view "$tag" *> $null
+          if ($LASTEXITCODE -eq 0) { $exists = $true }
+          if ($exists) {
+            gh release upload "$tag" dist/SideQuest-win64.zip dist/SHA256SUMS.txt --clobber
+          } elseif ($tag -match "-(alpha|beta|rc)") {
             gh release create "$tag" dist/SideQuest-win64.zip dist/SHA256SUMS.txt --title "SideQuest $tag" --prerelease --generate-notes
           } else {
             gh release create "$tag" dist/SideQuest-win64.zip dist/SHA256SUMS.txt --title "SideQuest $tag" --generate-notes
